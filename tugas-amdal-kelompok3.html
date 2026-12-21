@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Bagan Alir Dampak Lingkungan — Pembukaan Lahan Perkebunan</title>
 <style>
   :root {
@@ -17,94 +17,140 @@
     --muted: #52606D;
     --border: #DCE2DC;
 
-    /* Pathway Colors */
-    --cl-air: #5A6772;
-    --cl-soil: #B7791F;
-    --cl-water: #2B6CB0;
-    --cl-eco: #2F6F4E;
-    --cl-main: #3B6E57;
+    --pad-x: clamp(14px, 3vw, 36px);
+    --pad-y: clamp(14px, 2.4vw, 24px);
+    --radius: clamp(8px, 1.2vw, 12px);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
+
+  html, body {
+    min-height: 100dvh;
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     background: #E5E9E4;
     color: var(--text);
+  }
+
+  body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    min-height: 100vh;
-    padding: 16px;
+    padding: clamp(8px, 1.8vw, 18px);
+    gap: clamp(8px, 1.4vw, 12px);
   }
 
   /* Navigation Bar */
   .topbar {
     width: 100%;
-    max-width: 1280px;
+    max-width: 1400px;
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
     background: var(--forest);
     color: white;
-    padding: 10px 18px;
-    border-radius: 10px;
-    margin-bottom: 12px;
+    padding: clamp(8px, 1.2vw, 12px) clamp(12px, 2vw, 20px);
+    border-radius: var(--radius);
     box-shadow: 0 4px 14px rgba(0,0,0,0.12);
   }
-  .topbar-title { font-size: 14px; font-weight: 700; letter-spacing: 0.3px; }
-  .nav-controls { display: flex; align-items: center; gap: 10px; }
+  .topbar-title {
+    font-size: clamp(12.5px, 1.4vw, 15px);
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    flex: 1 1 220px;
+  }
+  .nav-controls {
+    display: flex;
+    align-items: center;
+    gap: clamp(6px, 0.9vw, 10px);
+    flex-wrap: wrap;
+  }
   .btn {
     background: rgba(255,255,255,0.14);
     color: white;
-    border: 1px solid rgba(255,255,255,0.22);
-    padding: 6px 14px;
+    border: 1px solid rgba(255,255,255,0.24);
+    padding: clamp(5px, 0.8vw, 7px) clamp(10px, 1.3vw, 14px);
     border-radius: 6px;
-    font-size: 13px;
+    font-size: clamp(11.5px, 1.2vw, 13px);
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s;
+    touch-action: manipulation;
   }
-  .btn:hover:not(:disabled) { background: var(--forest-accent); border-color: var(--forest-accent); color: #0E2319; }
+  .btn:hover:not(:disabled) {
+    background: var(--forest-accent);
+    border-color: var(--forest-accent);
+    color: #0E2319;
+  }
   .btn:disabled { opacity: 0.4; cursor: not-allowed; }
-  .slide-indicator { font-size: 13px; font-weight: 600; min-width: 60px; text-align: center; }
+  .slide-indicator {
+    font-size: clamp(12px, 1.2vw, 13.5px);
+    font-weight: 700;
+    min-width: 54px;
+    text-align: center;
+  }
 
-  /* Slide Stage (16:9 Aspect Ratio) */
+  /* Dynamic Stage */
   .stage {
     width: 100%;
-    max-width: 1280px;
+    max-width: 1400px;
+    flex: 1 1 auto;
+    min-height: min(760px, calc(100dvh - 96px));
     background: var(--bg);
-    border-radius: 12px;
+    border-radius: var(--radius);
     box-shadow: 0 10px 30px rgba(0,0,0,0.14);
     overflow: hidden;
-    position: relative;
-    min-height: 700px;
     display: flex;
     flex-direction: column;
+    touch-action: pan-y;
   }
 
   .slide {
     display: none;
     flex-direction: column;
     flex: 1;
-    animation: fadeIn 0.28s ease;
+    animation: fadeIn 0.25s ease;
   }
   .slide.active { display: flex; }
   @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(6px); }
+    from { opacity: 0; transform: translateY(5px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* Slide Header & Footer */
-  .slide-accent-top { height: 6px; background: var(--forest); width: 100%; }
-  .slide-header { padding: 20px 36px 12px; border-bottom: 1.5px solid #D8E0DA; }
-  .slide-kicker { font-size: 11px; font-weight: 700; color: var(--p-tag); letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 4px; }
-  .slide-title { font-size: 24px; font-weight: 700; color: var(--forest); }
-  .slide-body { padding: 20px 36px; flex: 1; display: flex; flex-direction: column; }
-  .slide-footer {
-    padding: 10px 36px 14px;
+  .slide-accent-top { height: 6px; background: var(--forest); width: 100%; flex-shrink: 0; }
+  .slide-header {
+    padding: clamp(14px, 2vw, 22px) var(--pad-x) clamp(10px, 1.3vw, 14px);
+    border-bottom: 1.5px solid #D8E0DA;
+  }
+  .slide-kicker {
+    font-size: clamp(10px, 1vw, 11.5px);
+    font-weight: 700;
+    color: var(--p-tag);
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .slide-title {
+    font-size: clamp(18px, 2.3vw, 26px);
+    font-weight: 700;
+    color: var(--forest);
+    line-height: 1.2;
+  }
+  .slide-body {
+    padding: var(--pad-y) var(--pad-x);
+    flex: 1;
     display: flex;
+    flex-direction: column;
+    gap: clamp(12px, 1.6vw, 18px);
+  }
+  .slide-footer {
+    padding: 10px var(--pad-x) 14px;
+    display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    font-size: 11px;
+    gap: 8px;
+    font-size: clamp(10.5px, 1vw, 11.5px);
     color: #7B8794;
     border-top: 1px solid #EAEFEA;
   }
@@ -112,28 +158,54 @@
   /* SLIDE 1: COVER */
   .cover {
     display: grid;
-    grid-template-columns: 1fr 380px;
-    min-height: 700px;
+    grid-template-columns: minmax(0, 1fr) clamp(260px, 28vw, 390px);
+    flex: 1;
     background: var(--forest);
     color: white;
   }
-  .cover-left { padding: 72px 56px; display: flex; flex-direction: column; justify-content: center; }
+  .cover-left {
+    padding: clamp(28px, 5vw, 68px) clamp(22px, 4.5vw, 56px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
   .cover-badge {
     display: inline-block;
     background: var(--p-tag);
     color: #E6F4EC;
-    font-size: 11px;
+    font-size: clamp(10px, 1vw, 11.5px);
     font-weight: 700;
     padding: 6px 16px;
     border-radius: 20px;
     width: fit-content;
-    margin-bottom: 24px;
+    margin-bottom: clamp(14px, 2.2vw, 24px);
     letter-spacing: 1px;
   }
-  .cover-title { font-size: 42px; font-weight: 800; line-height: 1.18; margin-bottom: 20px; }
-  .cover-bar { width: 100px; height: 5px; background: var(--forest-accent); border-radius: 3px; margin-bottom: 24px; }
-  .cover-desc { font-size: 16px; color: #D4E3DA; line-height: 1.5; max-width: 640px; margin-bottom: 48px; }
-  .cover-meta { font-size: 13px; color: #95B8A5; }
+  .cover-title {
+    font-size: clamp(26px, 3.8vw, 46px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: clamp(14px, 2vw, 20px);
+  }
+  .cover-bar {
+    width: clamp(70px, 10vw, 110px);
+    height: 5px;
+    background: var(--forest-accent);
+    border-radius: 3px;
+    margin-bottom: clamp(14px, 2.2vw, 24px);
+  }
+  .cover-desc {
+    font-size: clamp(14px, 1.5vw, 17px);
+    color: #D4E3DA;
+    line-height: 1.55;
+    max-width: 660px;
+    margin-bottom: clamp(24px, 4vw, 44px);
+  }
+  .cover-meta {
+    font-size: clamp(11.5px, 1.2vw, 13.5px);
+    color: #95B8A5;
+    line-height: 1.5;
+  }
   .cover-right {
     background: var(--forest-mid);
     border-left: 6px solid var(--forest-accent);
@@ -141,50 +213,58 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 16px;
-    padding: 36px;
+    gap: clamp(10px, 1.5vw, 16px);
+    padding: clamp(20px, 3vw, 36px);
   }
   .motif-card {
     width: 100%;
-    padding: 18px 20px;
+    padding: clamp(12px, 1.6vw, 18px) 18px;
     border-radius: 10px;
     font-weight: 700;
-    font-size: 14px;
+    font-size: clamp(12px, 1.25vw, 14.5px);
     color: white;
     text-align: center;
     box-shadow: 0 4px 12px rgba(0,0,0,0.2);
   }
-  .motif-arrow { color: #D8E8DF; font-size: 20px; line-height: 1; }
+  .motif-arrow { color: #D8E8DF; font-size: 18px; line-height: 1; }
 
   /* SLIDE 2: AKTIVITAS UTAMA */
   .banner {
     background: var(--forest);
     color: white;
     border-radius: 10px;
-    padding: 20px 28px;
+    padding: clamp(14px, 2vw, 22px) clamp(16px, 2.4vw, 28px);
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    gap: 14px;
   }
   .banner-label { font-size: 11px; color: #74C69D; font-weight: 700; letter-spacing: 0.6px; }
-  .banner-title { font-size: 22px; font-weight: 700; margin-top: 4px; }
-  .stat-group { display: flex; gap: 14px; }
+  .banner-title { font-size: clamp(17px, 2vw, 23px); font-weight: 700; margin-top: 3px; }
+  .stat-group { display: flex; flex-wrap: wrap; gap: 10px; }
   .stat-pill {
     background: #2A5542;
-    padding: 10px 18px;
+    padding: 9px 15px;
     border-radius: 8px;
     text-align: center;
-    min-width: 100px;
+    min-width: 92px;
+    flex: 1 1 auto;
   }
-  .stat-num { font-size: 24px; font-weight: 800; }
+  .stat-num { font-size: clamp(19px, 2.2vw, 25px); font-weight: 800; }
   .stat-lbl { font-size: 11px; color: #D4E3DA; }
-  .grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; flex: 1; }
+
+  .grid-2x2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: clamp(12px, 1.6vw, 18px);
+    flex: 1;
+  }
   .act-card {
     background: white;
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 20px;
+    padding: clamp(14px, 1.8vw, 20px);
     position: relative;
     overflow: hidden;
     box-shadow: 0 2px 8px rgba(0,0,0,0.03);
@@ -196,78 +276,134 @@
     width: 8px;
     background: var(--accent);
   }
-  .act-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+  .act-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
   .act-num {
-    width: 44px; height: 34px;
+    min-width: 44px; height: 34px;
     border-radius: 6px;
     display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 15px;
+    font-weight: 800; font-size: 14px;
     background: var(--accent-bg);
     color: var(--accent);
   }
-  .act-title { font-size: 16px; font-weight: 700; color: var(--text); }
+  .act-title { font-size: clamp(14.5px, 1.45vw, 16.5px); font-weight: 700; color: var(--text); }
   .act-eng { font-size: 12px; font-style: italic; color: var(--accent); }
-  .act-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
-  .note-strip { text-align: center; font-size: 12px; font-style: italic; color: var(--muted); margin-top: 14px; }
+  .act-desc { font-size: clamp(12.5px, 1.2vw, 13.5px); color: var(--muted); line-height: 1.5; }
+  .note-strip { text-align: center; font-size: 12px; font-style: italic; color: var(--muted); }
 
-  /* SLIDE 3 & 4: INTERACTIVE FLOWCHART */
-  .filter-bar {
+  /* SLIDE 3: FLOWCHART (SVG Desktop + Tier Cards Mobile) */
+  .toolbar-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
+    justify-content: space-between;
     align-items: center;
+    gap: 8px;
   }
-  .filter-label { font-size: 12px; font-weight: 700; color: var(--forest); margin-right: 4px; }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .filter-label { font-size: 12px; font-weight: 700; color: var(--forest); margin-right: 2px; }
   .filter-btn {
     border: 1.5px solid #CBD5CE;
     background: white;
     color: var(--muted);
-    padding: 5px 12px;
+    padding: 5px 11px;
     border-radius: 20px;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     gap: 6px;
   }
-  .filter-btn .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .filter-btn .dot { width: 8px; height: 8px; border-radius: 50%; }
   .filter-btn.active { background: var(--forest); color: white; border-color: var(--forest); }
-  .filter-btn:hover:not(.active) { background: #EDF2EE; }
+  .zoom-bar { display: flex; align-items: center; gap: 5px; }
+  .zoom-btn {
+    border: 1px solid #C5D2C9;
+    background: white;
+    color: var(--forest);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .zoom-btn:hover { background: #EBF3EE; }
 
   .flowchart-wrap {
     background: white;
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 8px;
-    overflow-x: auto;
-    box-shadow: inset 0 1px 4px rgba(0,0,0,0.03);
+    overflow: hidden;
+    position: relative;
+    flex: 1;
+    min-height: 360px;
+    cursor: grab;
   }
-  svg#flowchart { width: 100%; height: auto; display: block; min-width: 960px; }
+  .flowchart-wrap.dragging { cursor: grabbing; }
+  .svg-viewport {
+    width: 100%;
+    height: 100%;
+    transform-origin: 0 0;
+    transition: transform 0.12s ease-out;
+  }
+  svg#flowchart { width: 100%; height: auto; display: block; }
 
-  .flow-node { cursor: pointer; transition: opacity 0.25s, transform 0.2s; }
-  .flow-node.dimmed { opacity: 0.22; }
+  .flow-node { cursor: pointer; transition: opacity 0.22s; }
+  .flow-node.dimmed { opacity: 0.2; }
   .flow-node:hover rect.card { filter: drop-shadow(0 4px 10px rgba(0,0,0,0.16)); }
   .flow-node.selected rect.card { stroke-width: 3px; filter: drop-shadow(0 0 10px rgba(27,58,45,0.28)); }
-
-  .flow-edge { fill: none; transition: opacity 0.25s, stroke-width 0.2s; }
+  .flow-edge { fill: none; transition: opacity 0.22s, stroke-width 0.2s; }
   .flow-edge.dimmed { opacity: 0.1; }
   .flow-edge.highlighted { stroke-width: 3px; opacity: 1; }
 
+  /* Mobile Tiered Flowchart */
+  .mobile-flow { display: none; flex-direction: column; gap: 14px; }
+  .tier-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .tier-head {
+    font-size: 12px;
+    font-weight: 800;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+  .tier-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+  }
+  .m-node {
+    border-radius: 8px;
+    padding: 10px 12px;
+    border-left: 5px solid var(--bd);
+    background: var(--bgc);
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .m-node.dimmed { opacity: 0.25; }
+  .m-node.selected { outline: 2.5px solid var(--forest); transform: scale(1.01); }
+  .m-node-top { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+  .m-tag { font-size: 10px; font-weight: 800; color: white; padding: 2px 6px; border-radius: 4px; background: var(--bd); }
+  .m-title { font-size: 13px; font-weight: 700; color: var(--text); }
+  .m-sub { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+
   .detail-panel {
-    margin-top: 12px;
     background: #EFF4F0;
     border: 1px solid #C5D9CC;
     border-left: 5px solid var(--forest);
     border-radius: 8px;
-    padding: 12px 18px;
+    padding: 12px 16px;
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 16px;
-    min-height: 68px;
+    gap: 12px;
   }
   .detail-tag {
     display: inline-block;
@@ -276,10 +412,10 @@
     color: white;
     padding: 3px 10px;
     border-radius: 4px;
-    margin-right: 8px;
+    margin-right: 6px;
   }
-  .detail-title { font-size: 15px; font-weight: 700; color: var(--forest); }
-  .detail-desc { font-size: 13px; color: #334E68; margin-top: 4px; line-height: 1.4; }
+  .detail-title { font-size: clamp(13.5px, 1.3vw, 15px); font-weight: 700; color: var(--forest); }
+  .detail-desc { font-size: clamp(12px, 1.15vw, 13px); color: #334E68; margin-top: 3px; line-height: 1.4; }
   .detail-reset {
     background: white;
     border: 1px solid #B7D4C3;
@@ -289,52 +425,53 @@
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
-    white-space: nowrap;
   }
   .detail-reset:hover { background: var(--forest); color: white; }
 
-  /* SLIDE 4: MATRIKS */
+  /* SLIDE 4: MATRIX */
+  .table-wrap { width: 100%; overflow-x: auto; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
   table.matrix {
     width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-    font-size: 13px;
+    min-width: 720px;
+    border-collapse: collapse;
+    font-size: clamp(12px, 1.15vw, 13.5px);
   }
-  table.matrix th {
-    padding: 14px 16px;
-    color: white;
-    font-weight: 700;
-    text-align: left;
-  }
-  table.matrix td {
-    padding: 16px;
-    border-bottom: 1px solid #E2E8E3;
-    line-height: 1.5;
-    vertical-align: middle;
-  }
+  table.matrix th { padding: 13px 14px; color: white; font-weight: 700; text-align: left; }
+  table.matrix td { padding: 14px; border-bottom: 1px solid #E2E8E3; line-height: 1.5; }
   table.matrix tr:nth-child(even) td { background: #F6F8F5; }
   table.matrix tr:nth-child(odd) td { background: #FFFFFF; }
-  table.matrix td.jalur {
-    background: #EEF3F0 !important;
-    font-weight: 700;
-    text-align: center;
-    width: 150px;
+  table.matrix td.jalur { background: #EEF3F0 !important; font-weight: 700; text-align: center; width: 145px; }
+
+  .matrix-cards { display: none; flex-direction: column; gap: 10px; }
+  .m-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12.5px;
+    line-height: 1.45;
   }
+  .m-card-title { font-weight: 800; font-size: 14px; border-bottom: 1px solid #EAEEF0; padding-bottom: 6px; }
   .takeaway {
-    margin-top: 18px;
     background: var(--p-bg);
     border: 1px solid #B7D4C3;
     border-radius: 8px;
-    padding: 14px 18px;
-    font-size: 13px;
+    padding: 12px 16px;
+    font-size: clamp(12px, 1.2vw, 13.5px);
     color: var(--forest);
+    line-height: 1.45;
   }
 
   /* SLIDE 5: ANALISIS & MITIGASI */
-  .split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex: 1; }
+  .split-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: clamp(14px, 1.8vw, 20px);
+    flex: 1;
+  }
   .panel {
     background: white;
     border: 1px solid var(--border);
@@ -343,12 +480,12 @@
     display: flex;
     flex-direction: column;
   }
-  .panel-hdr { padding: 12px 20px; color: white; font-size: 15px; font-weight: 700; }
-  .panel-body { padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; }
+  .panel-hdr { padding: 12px 18px; color: white; font-size: clamp(13.5px, 1.35vw, 15.5px); font-weight: 700; }
+  .panel-body { padding: 15px 18px; display: flex; flex-direction: column; gap: 13px; }
   .impact-item { border-left: 4px solid var(--icol); padding-left: 12px; }
   .impact-title { font-size: 13.5px; font-weight: 700; color: var(--icol); margin-bottom: 3px; }
-  .impact-desc { font-size: 12.2px; color: #3E4C59; line-height: 1.42; }
-  .mit-item { display: flex; gap: 12px; align-items: flex-start; }
+  .impact-desc { font-size: 12.3px; color: #3E4C59; line-height: 1.45; }
+  .mit-item { display: flex; gap: 11px; align-items: flex-start; }
   .mit-num {
     min-width: 28px; height: 28px;
     border-radius: 6px;
@@ -360,13 +497,34 @@
     margin-top: 2px;
   }
   .mit-title { font-size: 13px; font-weight: 700; color: var(--forest); margin-bottom: 2px; }
-  .mit-desc { font-size: 12px; color: #3E4C59; line-height: 1.4; }
+  .mit-desc { font-size: 12px; color: #3E4C59; line-height: 1.42; }
 
-  @media (max-width: 900px) {
+  /* Responsive Breakpoints */
+  @media (max-width: 960px) {
     .cover { grid-template-columns: 1fr; }
-    .cover-right { display: none; }
-    .grid-2x2, .split-2 { grid-template-columns: 1fr; }
-    .banner { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .cover-right {
+      border-left: none;
+      border-top: 5px solid var(--forest-accent);
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .motif-card { width: auto; flex: 1 1 130px; padding: 10px 12px; }
+    .motif-arrow { display: none; }
+  }
+
+  @media (max-width: 860px) {
+    .flowchart-wrap, .zoom-bar { display: none; }
+    .mobile-flow { display: flex; }
+    .table-wrap { display: none; }
+    .matrix-cards { display: flex; }
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .topbar { display: none; }
+    .stage { box-shadow: none; border-radius: 0; }
+    .slide { display: flex !important; page-break-after: always; }
   }
 </style>
 </head>
@@ -375,14 +533,14 @@
 <div class="topbar">
   <div class="topbar-title">Bagan Alir Dampak Lingkungan — Pembukaan Lahan Perkebunan</div>
   <div class="nav-controls">
-    <button class="btn" id="prevBtn" onclick="changeSlide(-1)">← Sebelumnya</button>
+    <button class="btn" id="prevBtn" onclick="changeSlide(-1)">← Prev</button>
     <span class="slide-indicator" id="slideIndicator">1 / 5</span>
-    <button class="btn" id="nextBtn" onclick="changeSlide(1)">Berikutnya →</button>
+    <button class="btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
     <button class="btn" onclick="window.print()" title="Cetak / Simpan PDF">🖨 PDF</button>
   </div>
 </div>
 
-<div class="stage">
+<div class="stage" id="stage">
 
   <!-- SLIDE 1: COVER -->
   <section class="slide active" data-slide="1">
@@ -391,17 +549,17 @@
         <div class="cover-badge">TUGAS KELOMPOK</div>
         <h1 class="cover-title">Bagan Alir Dampak Lingkungan:<br>Pembukaan Lahan Perkebunan</h1>
         <div class="cover-bar"></div>
-        <p class="cover-desc">Pemetaan sistematis hubungan sebab-akibat (flowchart interaktif) dari aktivitas <em>land clearing</em> menuju dampak primer, sekunder, dan lanjutan (tersier), lengkap dengan rekomendasi pengelolaan lingkungan.</p>
+        <p class="cover-desc">Pemetaan sistematis hubungan sebab-akibat (<em>flowchart</em> responsif) dari aktivitas <em>land clearing</em> menuju dampak primer, sekunder, dan lanjutan (tersier), lengkap dengan rekomendasi pengelolaan lingkungan.</p>
         <div class="cover-meta">Studi Kasus: Kegiatan Pembukaan Lahan Perkebunan (Land Clearing) &nbsp;·&nbsp; 14 Komponen &nbsp;·&nbsp; 17 Hubungan Sebab-Akibat</div>
       </div>
       <div class="cover-right">
-        <div class="motif-card" style="background:#2E6A51;">A1 &nbsp;·&nbsp; Aktivitas Utama</div>
+        <div class="motif-card" style="background:#2E6A51;">A1 · Aktivitas Utama</div>
         <div class="motif-arrow">↓</div>
-        <div class="motif-card" style="background:#40916C;">P1–P4 &nbsp;·&nbsp; Dampak Primer</div>
+        <div class="motif-card" style="background:#40916C;">P1–P4 · Dampak Primer</div>
         <div class="motif-arrow">↓</div>
-        <div class="motif-card" style="background:#B7791F;">S1–S4 &nbsp;·&nbsp; Dampak Sekunder</div>
+        <div class="motif-card" style="background:#B7791F;">S1–S4 · Dampak Sekunder</div>
         <div class="motif-arrow">↓</div>
-        <div class="motif-card" style="background:#9B3A32;">T1–T5 &nbsp;·&nbsp; Dampak Tersier</div>
+        <div class="motif-card" style="background:#9B3A32;">T1–T5 · Dampak Tersier</div>
       </div>
     </div>
   </section>
@@ -480,45 +638,59 @@
     </div>
   </section>
 
-  <!-- SLIDE 3: INTERACTIVE FLOWCHART -->
+  <!-- SLIDE 3: FLOWCHART -->
   <section class="slide" data-slide="3">
     <div class="slide-accent-top"></div>
     <div class="slide-header">
-      <div class="slide-kicker">Bagian 2 · Bagan Alir Interaktif</div>
+      <div class="slide-kicker">Bagian 2 · Bagan Alir Interaktif &amp; Responsif</div>
       <div class="slide-title">Bagan Alir Dampak Lingkungan Pembukaan Lahan</div>
     </div>
     <div class="slide-body">
-      <div class="filter-bar">
-        <span class="filter-label">Filter Jalur:</span>
-        <button class="filter-btn active" onclick="filterPath('all', this)">Semua Jalur</button>
-        <button class="filter-btn" onclick="filterPath('water', this)"><span class="dot" style="background:#2B6CB0"></span>Tanah &amp; Hidrologi</button>
-        <button class="filter-btn" onclick="filterPath('soil', this)"><span class="dot" style="background:#B7791F"></span>Struktur &amp; Kesuburan</button>
-        <button class="filter-btn" onclick="filterPath('air', this)"><span class="dot" style="background:#5A6772"></span>Udara &amp; Iklim Mikro</button>
-        <button class="filter-btn" onclick="filterPath('eco', this)"><span class="dot" style="background:#2F6F4E"></span>Ekologi &amp; Satwa</button>
+      <div class="toolbar-row">
+        <div class="filter-bar">
+          <span class="filter-label">Jalur:</span>
+          <button class="filter-btn active" onclick="filterPath('all', this)">Semua</button>
+          <button class="filter-btn" onclick="filterPath('water', this)"><span class="dot" style="background:#2B6CB0"></span>Tanah &amp; Air</button>
+          <button class="filter-btn" onclick="filterPath('soil', this)"><span class="dot" style="background:#B7791F"></span>Kesuburan</button>
+          <button class="filter-btn" onclick="filterPath('air', this)"><span class="dot" style="background:#5A6772"></span>Udara</button>
+          <button class="filter-btn" onclick="filterPath('eco', this)"><span class="dot" style="background:#2F6F4E"></span>Ekologi</button>
+        </div>
+        <div class="zoom-bar">
+          <button class="zoom-btn" onclick="adjustZoom(-0.15)">−</button>
+          <span id="zoomLabel" style="font-size:12px;font-weight:700;min-width:42px;text-align:center;">100%</span>
+          <button class="zoom-btn" onclick="adjustZoom(0.15)">+</button>
+          <button class="zoom-btn" onclick="resetZoom()">Fit</button>
+        </div>
       </div>
 
-      <div class="flowchart-wrap">
-        <svg id="flowchart" viewBox="0 0 1200 500" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <marker id="arr-main" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#3B6E57"/></marker>
-            <marker id="arr-water" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#2B6CB0"/></marker>
-            <marker id="arr-soil" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#B7791F"/></marker>
-            <marker id="arr-air" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#5A6772"/></marker>
-            <marker id="arr-eco" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#2F6F4E"/></marker>
-          </defs>
-          <g id="layer-headers"></g>
-          <g id="layer-edges"></g>
-          <g id="layer-nodes"></g>
-        </svg>
+      <!-- Desktop/Tablet SVG -->
+      <div class="flowchart-wrap" id="flowWrap">
+        <div class="svg-viewport" id="svgViewport">
+          <svg id="flowchart" viewBox="0 0 1200 500" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arr-main" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#3B6E57"/></marker>
+              <marker id="arr-water" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#2B6CB0"/></marker>
+              <marker id="arr-soil" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#B7791F"/></marker>
+              <marker id="arr-air" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#5A6772"/></marker>
+              <marker id="arr-eco" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#2F6F4E"/></marker>
+            </defs>
+            <g id="layer-headers"></g>
+            <g id="layer-edges"></g>
+            <g id="layer-nodes"></g>
+          </svg>
+        </div>
       </div>
+
+      <!-- Mobile Tiered Flow -->
+      <div class="mobile-flow" id="mobileFlow"></div>
 
       <div class="detail-panel" id="detailPanel">
-        <div>
+        <div style="flex:1 1 240px;">
           <span class="detail-tag" id="detailTag" style="background:#1B3A2D;">PETUNJUK</span>
-          <span class="detail-title" id="detailTitle">Klik salah satu kotak (node) pada bagan alir</span>
-          <div class="detail-desc" id="detailDesc">Klik node mana saja untuk menyorot seluruh rantai sebab-akibat yang terhubung (dari hulu ke hilir), atau gunakan tombol Filter Jalur di atas.</div>
+          <span class="detail-title" id="detailTitle">Ketuk / klik node untuk menelusuri rantai dampak</span>
+          <div class="detail-desc" id="detailDesc">Di layar lebar, kamu juga bisa drag untuk menggeser dan gunakan tombol + / − / Fit untuk zoom.</div>
         </div>
-        <button class="detail-reset" onclick="resetSelection()">Reset Tampilan</button>
+        <button class="detail-reset" onclick="resetSelection()">Reset</button>
       </div>
     </div>
     <div class="slide-footer">
@@ -527,7 +699,7 @@
     </div>
   </section>
 
-  <!-- SLIDE 4: MATRIKS -->
+  <!-- SLIDE 4: MATRIX -->
   <section class="slide" data-slide="4">
     <div class="slide-accent-top"></div>
     <div class="slide-header">
@@ -535,45 +707,74 @@
       <div class="slide-title">Tabel Hubungan Sebab-Akibat Empat Jalur Dampak</div>
     </div>
     <div class="slide-body">
-      <table class="matrix">
-        <thead>
-          <tr>
-            <th style="background:#1B3A2D; text-align:center;">Jalur Dampak</th>
-            <th style="background:#2E6A51;">Dampak Primer (Langsung)</th>
-            <th style="background:#B7791F;">Dampak Sekunder (Turunan)</th>
-            <th style="background:#9B3A32;">Dampak Lanjutan (Tersier)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="jalur" style="color:#2B6CB0;">Tanah &amp;<br>Hidrologi</td>
-            <td><strong>P1.</strong> Hilangnya vegetasi penutup lahan<br><strong>P2.</strong> Perubahan struktur &amp; pemadatan tanah</td>
-            <td><strong>S1.</strong> Peningkatan laju erosi &amp; limpasan permukaan (<em>runoff</em>)</td>
-            <td><strong>T1.</strong> Sedimentasi &amp; pendangkalan sungai<br><strong>T2.</strong> Penurunan kualitas air (TSS tinggi) &amp; risiko banjir/kekeringan</td>
-          </tr>
-          <tr>
-            <td class="jalur" style="color:#B7791F;">Struktur &amp;<br>Kesuburan</td>
-            <td><strong>P2.</strong> Terbukanya lapisan topsoil &amp; pemadatan<br><strong>P1.</strong> Hilangnya serasah organik vegetasi</td>
-            <td><strong>S2.</strong> Penurunan kesuburan tanah &amp; kehilangan unsur hara</td>
-            <td><strong>T3.</strong> Degradasi produktivitas lahan &amp; ketergantungan pupuk kimia berlebih</td>
-          </tr>
-          <tr>
-            <td class="jalur" style="color:#5A6772;">Udara &amp;<br>Iklim Mikro</td>
-            <td><strong>P3.</strong> Emisi debu &amp; gas buang alat berat (atau asap bila dibakar)<br><strong>P1.</strong> Hilangnya naungan pohon</td>
-            <td><strong>S3.</strong> Penurunan kualitas udara &amp; peningkatan suhu mikro lokal</td>
-            <td><strong>T5.</strong> Gangguan kesehatan pernapasan (ISPA) &amp; pelepasan karbon (perubahan iklim)</td>
-          </tr>
-          <tr>
-            <td class="jalur" style="color:#2F6F4E;">Ekologi &amp;<br>Satwa</td>
-            <td><strong>P4.</strong> Fragmentasi lahan / terputusnya ruang hidup<br><strong>P1.</strong> Hilangnya pohon sarang &amp; tajuk</td>
-            <td><strong>S4.</strong> Gangguan ketersediaan pakan &amp; tempat berlindung satwa</td>
-            <td><strong>T4.</strong> Hilangnya habitat, penurunan biodiversitas &amp; konflik satwa-manusia</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-wrap">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th style="background:#1B3A2D; text-align:center;">Jalur Dampak</th>
+              <th style="background:#2E6A51;">Dampak Primer (Langsung)</th>
+              <th style="background:#B7791F;">Dampak Sekunder (Turunan)</th>
+              <th style="background:#9B3A32;">Dampak Lanjutan (Tersier)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="jalur" style="color:#2B6CB0;">Tanah &amp;<br>Hidrologi</td>
+              <td><strong>P1.</strong> Hilangnya vegetasi penutup lahan<br><strong>P2.</strong> Perubahan struktur &amp; pemadatan tanah</td>
+              <td><strong>S1.</strong> Peningkatan laju erosi &amp; limpasan permukaan (<em>runoff</em>)</td>
+              <td><strong>T1.</strong> Sedimentasi &amp; pendangkalan sungai<br><strong>T2.</strong> Penurunan kualitas air (TSS tinggi) &amp; risiko banjir/kekeringan</td>
+            </tr>
+            <tr>
+              <td class="jalur" style="color:#B7791F;">Struktur &amp;<br>Kesuburan</td>
+              <td><strong>P2.</strong> Terbukanya lapisan topsoil &amp; pemadatan<br><strong>P1.</strong> Hilangnya serasah organik vegetasi</td>
+              <td><strong>S2.</strong> Penurunan kesuburan tanah &amp; kehilangan unsur hara</td>
+              <td><strong>T3.</strong> Degradasi produktivitas lahan &amp; ketergantungan pupuk kimia berlebih</td>
+            </tr>
+            <tr>
+              <td class="jalur" style="color:#5A6772;">Udara &amp;<br>Iklim Mikro</td>
+              <td><strong>P3.</strong> Emisi debu &amp; gas buang alat berat (atau asap bila dibakar)<br><strong>P1.</strong> Hilangnya naungan pohon</td>
+              <td><strong>S3.</strong> Penurunan kualitas udara &amp; peningkatan suhu mikro lokal</td>
+              <td><strong>T5.</strong> Gangguan kesehatan pernapasan (ISPA) &amp; pelepasan karbon (perubahan iklim)</td>
+            </tr>
+            <tr>
+              <td class="jalur" style="color:#2F6F4E;">Ekologi &amp;<br>Satwa</td>
+              <td><strong>P4.</strong> Fragmentasi lahan / terputusnya ruang hidup<br><strong>P1.</strong> Hilangnya pohon sarang &amp; tajuk</td>
+              <td><strong>S4.</strong> Gangguan ketersediaan pakan &amp; tempat berlindung satwa</td>
+              <td><strong>T4.</strong> Hilangnya habitat, penurunan biodiversitas &amp; konflik satwa-manusia</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="matrix-cards">
+        <div class="m-card">
+          <div class="m-card-title" style="color:#2B6CB0;">Tanah &amp; Hidrologi</div>
+          <div><strong>Primer:</strong> P1, P2</div>
+          <div><strong>Sekunder:</strong> S1 (erosi &amp; <em>runoff</em>)</div>
+          <div><strong>Tersier:</strong> T1 (sedimentasi), T2 (kualitas air &amp; banjir)</div>
+        </div>
+        <div class="m-card">
+          <div class="m-card-title" style="color:#B7791F;">Struktur &amp; Kesuburan</div>
+          <div><strong>Primer:</strong> P2, P1</div>
+          <div><strong>Sekunder:</strong> S2 (hara turun)</div>
+          <div><strong>Tersier:</strong> T3 (degradasi &amp; pupuk kimia)</div>
+        </div>
+        <div class="m-card">
+          <div class="m-card-title" style="color:#5A6772;">Udara &amp; Iklim Mikro</div>
+          <div><strong>Primer:</strong> P3, P1</div>
+          <div><strong>Sekunder:</strong> S3 (debu &amp; suhu lokal)</div>
+          <div><strong>Tersier:</strong> T5 (ISPA &amp; karbon)</div>
+        </div>
+        <div class="m-card">
+          <div class="m-card-title" style="color:#2F6F4E;">Ekologi &amp; Satwa</div>
+          <div><strong>Primer:</strong> P4, P1</div>
+          <div><strong>Sekunder:</strong> S4 (pakan &amp; perlindungan)</div>
+          <div><strong>Tersier:</strong> T4 (habitat &amp; konflik)</div>
+        </div>
+      </div>
 
       <div class="takeaway">
-        <strong>Temuan Kunci:</strong> Dampak <strong>P1 (Hilangnya Vegetasi Penutup Lahan)</strong> berperan sebagai simpul utama (<em>hub</em>) karena memicu keempat jalur sekaligus — erosi tanah-air, hilangnya hara, perubahan iklim mikro, dan terputusnya habitat satwa.
+        <strong>Temuan Kunci:</strong> Dampak <strong>P1 (Hilangnya Vegetasi Penutup Lahan)</strong> berperan sebagai simpul utama (<em>hub</em>) karena memicu keempat jalur sekaligus.
       </div>
     </div>
     <div class="slide-footer">
@@ -664,7 +865,7 @@
 </div>
 
 <script>
-  // ---------------- SLIDE NAVIGATION ----------------
+  // Slide Nav + Swipe
   let currentSlide = 1;
   const totalSlides = 5;
 
@@ -677,7 +878,6 @@
     document.getElementById('prevBtn').disabled = currentSlide === 1;
     document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
   }
-
   function changeSlide(delta) { showSlide(currentSlide + delta); }
 
   document.addEventListener('keydown', (e) => {
@@ -685,9 +885,15 @@
     if (e.key === 'ArrowLeft') changeSlide(-1);
   });
 
-  showSlide(1);
+  let touchStartX = 0;
+  const stage = document.getElementById('stage');
+  stage.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+  stage.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(dx) > 65) changeSlide(dx < 0 ? 1 : -1);
+  }, { passive: true });
 
-  // ---------------- INTERACTIVE FLOWCHART SVG ----------------
+  // Flowchart Data
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const colHeaders = [
     { x: 20,  w: 220, title: 'AKTIVITAS UTAMA', sub: 'Sumber Dampak',  col: '#1B3A2D' },
@@ -697,38 +903,20 @@
   ];
 
   const nodes = [
-    { id:'A1', x:20, y:175, w:220, h:190, tag:'AKTIVITAS A1', title:'Pembukaan Lahan\nPerkebunan',
-      sub:'Penebangan pohon, pembersihan semak, pengupasan topsoil, perataan & lintasan alat berat.',
-      bg:'#1B3A2D', bd:'#1B3A2D', tagCol:'#40916C', dark:true },
-
-    { id:'P2', x:300, y:72,  w:255, h:88, tag:'P2', title:'Struktur & Pemadatan',
-      sub:'Topsoil terbuka & pori tanah memadat oleh alat berat.', bg:'#EBF3EE', bd:'#2E6A51', tagCol:'#2E6A51' },
-    { id:'P1', x:300, y:180, w:255, h:88, tag:'P1', title:'Hilangnya Vegetasi',
-      sub:'Tajuk pohon, akar pengikat & serasah pelindung hilang.', bg:'#EBF3EE', bd:'#2E6A51', tagCol:'#2E6A51' },
-    { id:'P3', x:300, y:288, w:255, h:88, tag:'P3', title:'Emisi Debu & Gas',
-      sub:'Debu, gas buang mesin & risiko asap pembakaran.', bg:'#EBF3EE', bd:'#2E6A51', tagCol:'#2E6A51' },
-    { id:'P4', x:300, y:396, w:255, h:88, tag:'P4', title:'Fragmentasi Lahan',
-      sub:'Ekosistem alami terpecah menjadi petak terisolasi.', bg:'#EBF3EE', bd:'#2E6A51', tagCol:'#2E6A51' },
-
-    { id:'S1', x:615, y:72,  w:255, h:88, tag:'S1', title:'Erosi & Limpasan',
-      sub:'Tanah terbuka terkikis hujan & runoff meningkat tajam.', bg:'#FDF5E6', bd:'#B7791F', tagCol:'#B7791F' },
-    { id:'S2', x:615, y:180, w:255, h:88, tag:'S2', title:'Kesuburan Menurun',
-      sub:'Kehilangan hara topsoil & siklus serasah terhenti.', bg:'#FDF5E6', bd:'#B7791F', tagCol:'#B7791F' },
-    { id:'S3', x:615, y:288, w:255, h:88, tag:'S3', title:'Udara & Suhu Mikro',
-      sub:'Polutan debu naik & suhu lokal meningkat.', bg:'#FDF5E6', bd:'#B7791F', tagCol:'#B7791F' },
-    { id:'S4', x:615, y:396, w:255, h:88, tag:'S4', title:'Gangguan Satwa',
-      sub:'Pakan alami, pohon sarang & perlindungan berkurang.', bg:'#FDF5E6', bd:'#B7791F', tagCol:'#B7791F' },
-
-    { id:'T1', x:925, y:68,  w:255, h:74, tag:'T1', title:'Sedimentasi Sungai',
-      sub:'Material erosi mengendap & mendangkalkan sungai.', bg:'#FAECEA', bd:'#9B3A32', tagCol:'#9B3A32' },
-    { id:'T2', x:925, y:156, w:255, h:74, tag:'T2', title:'Kualitas Air & Banjir',
-      sub:'TSS naik, daya tampung turun & resapan air berkurang.', bg:'#FAECEA', bd:'#9B3A32', tagCol:'#9B3A32' },
-    { id:'T3', x:925, y:244, w:255, h:74, tag:'T3', title:'Degradasi Lahan',
-      sub:'Produktivitas turun; ketergantungan pupuk kimia.', bg:'#FAECEA', bd:'#9B3A32', tagCol:'#9B3A32' },
-    { id:'T5', x:925, y:332, w:255, h:74, tag:'T5', title:'ISPA & Emisi Karbon',
-      sub:'Gangguan napas warga & pelepasan gas rumah kaca.', bg:'#FAECEA', bd:'#9B3A32', tagCol:'#9B3A32' },
-    { id:'T4', x:925, y:420, w:255, h:74, tag:'T4', title:'Konflik & Habitat',
-      sub:'Biodiversitas turun; satwa keluar ke permukiman.', bg:'#FAECEA', bd:'#9B3A32', tagCol:'#9B3A32' },
+    { id:'A1', tier:'Aktivitas Utama', x:20, y:175, w:220, h:190, tag:'A1', title:'Pembukaan Lahan', sub:'Penebangan, pembersihan semak, pengupasan topsoil, perataan & lintasan alat berat.', bg:'#1B3A2D', bd:'#1B3A2D', tagCol:'#40916C', dark:true },
+    { id:'P2', tier:'Dampak Primer', x:300, y:72,  w:255, h:88, tag:'P2', title:'Struktur & Pemadatan', sub:'Topsoil terbuka & pori tanah memadat oleh alat berat.', bg:'#EBF3EE', bd:'#2E6A51', tagCol:'#2E6A51' },
+    { id:'P1', tier:'Dampak Primer', x:300, y:180, w:255, h:88, tag:'P1', title:'Hilangnya Vegetasi', sub:'Tajuk pohon, akar pengikat & serasah pelindung hilang.', bg:'#EBF3EE', bd:'#2E6A51', tagCol:'#2E6A51' },
+    { id:'P3', tier:'Dampak Primer', x:300, y:288, w:255, h:88, tag:'P3', title:'Emisi Debu & Gas', sub:'Debu, gas buang mesin & risiko asap pembakaran.', bg:'#EBF3EE', bd:'#2E6A51', tagCol:'#2E6A51' },
+    { id:'P4', tier:'Dampak Primer', x:300, y:396, w:255, h:88, tag:'P4', title:'Fragmentasi Lahan', sub:'Ekosistem alami terpecah menjadi petak terisolasi.', bg:'#EBF3EE', bd:'#2E6A51', tagCol:'#2E6A51' },
+    { id:'S1', tier:'Dampak Sekunder', x:615, y:72,  w:255, h:88, tag:'S1', title:'Erosi & Limpasan', sub:'Tanah terbuka terkikis hujan & runoff meningkat tajam.', bg:'#FDF5E6', bd:'#B7791F', tagCol:'#B7791F' },
+    { id:'S2', tier:'Dampak Sekunder', x:615, y:180, w:255, h:88, tag:'S2', title:'Kesuburan Menurun', sub:'Kehilangan hara topsoil & siklus serasah terhenti.', bg:'#FDF5E6', bd:'#B7791F', tagCol:'#B7791F' },
+    { id:'S3', tier:'Dampak Sekunder', x:615, y:288, w:255, h:88, tag:'S3', title:'Udara & Suhu Mikro', sub:'Polutan debu naik & suhu lokal meningkat.', bg:'#FDF5E6', bd:'#B7791F', tagCol:'#B7791F' },
+    { id:'S4', tier:'Dampak Sekunder', x:615, y:396, w:255, h:88, tag:'S4', title:'Gangguan Satwa', sub:'Pakan alami, pohon sarang & perlindungan berkurang.', bg:'#FDF5E6', bd:'#B7791F', tagCol:'#B7791F' },
+    { id:'T1', tier:'Dampak Tersier', x:925, y:68,  w:255, h:74, tag:'T1', title:'Sedimentasi Sungai', sub:'Material erosi mengendap & mendangkalkan sungai.', bg:'#FAECEA', bd:'#9B3A32', tagCol:'#9B3A32' },
+    { id:'T2', tier:'Dampak Tersier', x:925, y:156, w:255, h:74, tag:'T2', title:'Kualitas Air & Banjir', sub:'TSS naik, daya tampung turun & resapan berkurang.', bg:'#FAECEA', bd:'#9B3A32', tagCol:'#9B3A32' },
+    { id:'T3', tier:'Dampak Tersier', x:925, y:244, w:255, h:74, tag:'T3', title:'Degradasi Lahan', sub:'Produktivitas turun; ketergantungan pupuk kimia.', bg:'#FAECEA', bd:'#9B3A32', tagCol:'#9B3A32' },
+    { id:'T5', tier:'Dampak Tersier', x:925, y:332, w:255, h:74, tag:'T5', title:'ISPA & Emisi Karbon', sub:'Gangguan napas warga & pelepasan gas rumah kaca.', bg:'#FAECEA', bd:'#9B3A32', tagCol:'#9B3A32' },
+    { id:'T4', tier:'Dampak Tersier', x:925, y:420, w:255, h:74, tag:'T4', title:'Konflik & Habitat', sub:'Biodiversitas turun; satwa ke permukiman.', bg:'#FAECEA', bd:'#9B3A32', tagCol:'#9B3A32' },
   ];
 
   const edges = [
@@ -736,18 +924,14 @@
     { from:'A1', to:'P1', path:'main', col:'#3B6E57', marker:'arr-main', sy:-15 },
     { from:'A1', to:'P3', path:'main', col:'#3B6E57', marker:'arr-main', sy: 15 },
     { from:'A1', to:'P4', path:'main', col:'#3B6E57', marker:'arr-main', sy: 45 },
-
     { from:'P2', to:'S1', path:'water', col:'#2B6CB0', marker:'arr-water', sy:-10, dy:-12 },
     { from:'P2', to:'S2', path:'soil',  col:'#B7791F', marker:'arr-soil',  sy: 12, dy:-12 },
-
     { from:'P1', to:'S1', path:'water', col:'#2B6CB0', marker:'arr-water', sy:-20, dy: 12 },
     { from:'P1', to:'S2', path:'soil',  col:'#B7791F', marker:'arr-soil',  sy:-6,  dy: 12 },
     { from:'P1', to:'S3', path:'air',   col:'#5A6772', marker:'arr-air',   sy: 6,  dy:-12 },
     { from:'P1', to:'S4', path:'eco',   col:'#2F6F4E', marker:'arr-eco',   sy: 20, dy:-12 },
-
     { from:'P3', to:'S3', path:'air',   col:'#5A6772', marker:'arr-air',   sy:0, dy: 12 },
     { from:'P4', to:'S4', path:'eco',   col:'#2F6F4E', marker:'arr-eco',   sy:0, dy: 12 },
-
     { from:'S1', to:'T1', path:'water', col:'#2B6CB0', marker:'arr-water', sy:-12 },
     { from:'S1', to:'T2', path:'water', col:'#2B6CB0', marker:'arr-water', sy: 12 },
     { from:'S2', to:'T3', path:'soil',  col:'#B7791F', marker:'arr-soil' },
@@ -756,49 +940,36 @@
   ];
 
   const nodeMap = Object.fromEntries(nodes.map(n => [n.id, n]));
-
-  function el(tag, attrs = {}, parent = null) {
+  const el = (tag, attrs = {}, parent = null) => {
     const node = document.createElementNS(SVG_NS, tag);
     for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
     if (parent) parent.appendChild(node);
     return node;
-  }
+  };
 
-  // Render Column Headers
   const hdrLayer = document.getElementById('layer-headers');
   colHeaders.forEach(c => {
     el('rect', { x:c.x, y:12, width:c.w, height:42, rx:7, fill:c.col }, hdrLayer);
-    const t1 = el('text', { x:c.x + c.w/2, y:30, 'text-anchor':'middle', fill:'#FFFFFF', 'font-size':12, 'font-weight':'700' }, hdrLayer);
+    const t1 = el('text', { x:c.x+c.w/2, y:30, 'text-anchor':'middle', fill:'#FFFFFF', 'font-size':12, 'font-weight':'700' }, hdrLayer);
     t1.textContent = c.title;
-    const t2 = el('text', { x:c.x + c.w/2, y:45, 'text-anchor':'middle', fill:'#EBF2EE', 'font-size':10 }, hdrLayer);
+    const t2 = el('text', { x:c.x+c.w/2, y:45, 'text-anchor':'middle', fill:'#EBF2EE', 'font-size':10 }, hdrLayer);
     t2.textContent = c.sub;
   });
 
-  // Render Edges
   const edgeLayer = document.getElementById('layer-edges');
   edges.forEach((e, i) => {
-    const s = nodeMap[e.from];
-    const d = nodeMap[e.to];
-    const x0 = s.x + s.w;
-    const y0 = s.y + s.h / 2 + (e.sy || 0);
-    const x1 = d.x - 4;
-    const y1 = d.y + d.h / 2 + (e.dy || 0);
+    const s = nodeMap[e.from], d = nodeMap[e.to];
+    const x0 = s.x + s.w, y0 = s.y + s.h/2 + (e.sy || 0);
+    const x1 = d.x - 4, y1 = d.y + d.h/2 + (e.dy || 0);
     const mid = (x0 + x1) / 2;
-    const pathD = `M ${x0} ${y0} C ${mid} ${y0}, ${mid} ${y1}, ${x1} ${y1}`;
     el('path', {
-      d: pathD,
-      class: 'flow-edge',
-      stroke: e.col,
-      'stroke-width': 1.9,
+      d: `M ${x0} ${y0} C ${mid} ${y0}, ${mid} ${y1}, ${x1} ${y1}`,
+      class: 'flow-edge', stroke: e.col, 'stroke-width': 1.9,
       'marker-end': `url(#${e.marker})`,
-      'data-from': e.from,
-      'data-to': e.to,
-      'data-path': e.path,
-      'data-idx': i
+      'data-from': e.from, 'data-to': e.to, 'data-path': e.path, 'data-idx': i
     }, edgeLayer);
   });
 
-  // Helper wrap text for SVG
   function addWrappedText(parent, text, x, y, maxChars, lineH, attrs) {
     const words = text.split(' ');
     let lines = [], line = '';
@@ -814,28 +985,19 @@
     });
   }
 
-  // Render Nodes
   const nodeLayer = document.getElementById('layer-nodes');
   nodes.forEach(n => {
-    const g = el('g', { class:'flow-node', 'data-id': n.id }, nodeLayer);
+    const g = el('g', { class:'flow-node', 'data-id':n.id }, nodeLayer);
     g.addEventListener('click', () => selectNode(n.id));
-
-    // Shadow
     el('rect', { x:n.x+2, y:n.y+3, width:n.w, height:n.h, rx:9, fill:'rgba(0,0,0,0.06)' }, g);
-    // Card
     el('rect', { x:n.x, y:n.y, width:n.w, height:n.h, rx:9, fill:n.bg, stroke:n.bd, 'stroke-width': n.dark ? 0 : 1.6, class:'card' }, g);
-
     if (n.dark) {
-      el('rect', { x:n.x+14, y:n.y+16, width:108, height:22, rx:5, fill:n.tagCol }, g);
-      const tg = el('text', { x:n.x+68, y:n.y+31, 'text-anchor':'middle', fill:'#FFFFFF', 'font-size':10, 'font-weight':'700' }, g);
+      el('rect', { x:n.x+14, y:n.y+18, width:54, height:22, rx:5, fill:n.tagCol }, g);
+      const tg = el('text', { x:n.x+41, y:n.y+33, 'text-anchor':'middle', fill:'#FFFFFF', 'font-size':10.5, 'font-weight':'700' }, g);
       tg.textContent = n.tag;
-      const titleLines = n.title.split('\n');
-      const tt = el('text', { x:n.x+14, y:n.y+66, fill:'#FFFFFF', 'font-size':16, 'font-weight':'700' }, g);
-      titleLines.forEach((tl, idx) => {
-        const ts = el('tspan', { x:n.x+14, dy: idx===0 ? 0 : 20 }, tt);
-        ts.textContent = tl;
-      });
-      addWrappedText(g, n.sub, n.x+14, n.y+118, 28, 15, { fill:'#DCE8E1', 'font-size':11 });
+      const tt = el('text', { x:n.x+14, y:n.y+72, fill:'#FFFFFF', 'font-size':16.5, 'font-weight':'700' }, g);
+      tt.textContent = n.title;
+      addWrappedText(g, n.sub, n.x+14, n.y+105, 28, 15, { fill:'#DCE8E1', 'font-size':11 });
     } else {
       el('rect', { x:n.x+2, y:n.y+8, width:5, height:n.h-16, rx:2, fill:n.tagCol }, g);
       el('rect', { x:n.x+13, y:n.y+10, width:34, height:20, rx:4, fill:n.tagCol }, g);
@@ -847,33 +1009,76 @@
     }
   });
 
-  // Trace full upstream & downstream chain
+  // Mobile Tiered Render
+  const mobileFlow = document.getElementById('mobileFlow');
+  const tierDefs = [
+    { name: 'Aktivitas Utama', col: '#1B3A2D' },
+    { name: 'Dampak Primer', col: '#2E6A51' },
+    { name: 'Dampak Sekunder', col: '#B7791F' },
+    { name: 'Dampak Tersier', col: '#9B3A32' },
+  ];
+  tierDefs.forEach(td => {
+    const box = document.createElement('div');
+    box.className = 'tier-box';
+    box.innerHTML = `<div class="tier-head" style="background:${td.col}">${td.name}</div><div class="tier-grid"></div>`;
+    const grid = box.querySelector('.tier-grid');
+    nodes.filter(n => n.tier === td.name).forEach(n => {
+      const card = document.createElement('div');
+      card.className = 'm-node';
+      card.dataset.id = n.id;
+      card.style.setProperty('--bd', n.tagCol);
+      card.style.setProperty('--bgc', n.dark ? '#1B3A2D' : n.bg);
+      card.innerHTML = `
+        <div class="m-node-top">
+          <span class="m-tag">${n.tag}</span>
+          <span class="m-title" style="color:${n.dark ? '#FFFFFF' : '#1F2933'}">${n.title}</span>
+        </div>
+        <div class="m-sub" style="color:${n.dark ? '#DCE8E1' : '#52606D'}">${n.sub}</div>
+      `;
+      card.addEventListener('click', () => selectNode(n.id));
+      grid.appendChild(card);
+    });
+    mobileFlow.appendChild(box);
+  });
+
+  // Pan & Zoom for SVG
+  let zoom = 1, panX = 0, panY = 0, isDragging = false, startX = 0, startY = 0;
+  const svgViewport = document.getElementById('svgViewport');
+  const flowWrap = document.getElementById('flowWrap');
+
+  function applyTransform() {
+    svgViewport.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+    document.getElementById('zoomLabel').textContent = `${Math.round(zoom * 100)}%`;
+  }
+  function adjustZoom(d) { zoom = Math.max(0.75, Math.min(2.0, zoom + d)); applyTransform(); }
+  function resetZoom() { zoom = 1; panX = 0; panY = 0; applyTransform(); }
+
+  flowWrap.addEventListener('mousedown', e => {
+    if (e.target.closest('.flow-node')) return;
+    isDragging = true; flowWrap.classList.add('dragging');
+    startX = e.clientX - panX; startY = e.clientY - panY;
+  });
+  window.addEventListener('mousemove', e => {
+    if (!isDragging) return;
+    panX = e.clientX - startX; panY = e.clientY - startY; applyTransform();
+  });
+  window.addEventListener('mouseup', () => { isDragging = false; flowWrap.classList.remove('dragging'); });
+
   function getConnectedSet(startId) {
     const visitedNodes = new Set([startId]);
     const visitedEdges = new Set();
-
-    // Downstream BFS
     let q = [startId];
     while (q.length) {
       const cur = q.shift();
       edges.forEach((e, idx) => {
-        if (e.from === cur && !visitedEdges.has(idx)) {
-          visitedEdges.add(idx);
-          visitedNodes.add(e.to);
-          q.push(e.to);
-        }
+        if (e.from === cur && !visitedEdges.has(idx)) { visitedEdges.add(idx); visitedNodes.add(e.to); q.push(e.to); }
       });
     }
-    // Upstream BFS
     q = [startId];
     while (q.length) {
       const cur = q.shift();
       edges.forEach((e, idx) => {
-        if (e.to === cur && !visitedEdges.has(idx)) {
-          visitedEdges.add(idx);
-          visitedNodes.add(e.from);
-          q.push(e.from);
-        }
+        if (e.to === cur && !visitedEdges.has(idx)) { visitedEdges.add(idx); visitedNodes.add(e.from); q.push(e.from); }
       });
     }
     return { visitedNodes, visitedEdges };
@@ -881,67 +1086,54 @@
 
   function selectNode(id) {
     const { visitedNodes, visitedEdges } = getConnectedSet(id);
-    document.querySelectorAll('.flow-node').forEach(g => {
+    document.querySelectorAll('.flow-node, .m-node').forEach(g => {
       const nid = g.dataset.id;
       g.classList.toggle('dimmed', !visitedNodes.has(nid));
       g.classList.toggle('selected', nid === id);
     });
     document.querySelectorAll('.flow-edge').forEach(p => {
-      const idx = Number(p.dataset.idx);
-      const hit = visitedEdges.has(idx);
+      const hit = visitedEdges.has(Number(p.dataset.idx));
       p.classList.toggle('dimmed', !hit);
       p.classList.toggle('highlighted', hit);
     });
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-
     const n = nodeMap[id];
     document.getElementById('detailTag').textContent = n.tag;
     document.getElementById('detailTag').style.background = n.tagCol;
-    document.getElementById('detailTitle').textContent = n.title.replace('\n', ' ');
-    document.getElementById('detailDesc').textContent = n.sub + ` — Terhubung dengan ${visitedNodes.size - 1} komponen dampak lainnya dalam rantai sebab-akibat.`;
+    document.getElementById('detailTitle').textContent = n.title;
+    document.getElementById('detailDesc').textContent = `${n.sub} (${visitedNodes.size - 1} komponen terhubung dalam rantai).`;
   }
 
   function filterPath(pathName, btn) {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     if (pathName === 'all') { resetSelection(); return; }
-
-    const activeNodes = new Set(['A1']);
+    const activeNodes = new Set();
     document.querySelectorAll('.flow-edge').forEach(p => {
-      const hit = p.dataset.path === pathName || (p.dataset.from === 'A1' && ['P1','P2','P3','P4'].includes(p.dataset.to));
-      const isDirectPath = p.dataset.path === pathName;
-      p.classList.toggle('dimmed', !isDirectPath);
-      p.classList.toggle('highlighted', isDirectPath);
-      if (isDirectPath) {
-        activeNodes.add(p.dataset.from);
-        activeNodes.add(p.dataset.to);
-      }
+      const hit = p.dataset.path === pathName;
+      p.classList.toggle('dimmed', !hit);
+      p.classList.toggle('highlighted', hit);
+      if (hit) { activeNodes.add(p.dataset.from); activeNodes.add(p.dataset.to); }
     });
-    document.querySelectorAll('.flow-node').forEach(g => {
+    document.querySelectorAll('.flow-node, .m-node').forEach(g => {
       g.classList.remove('selected');
       g.classList.toggle('dimmed', !activeNodes.has(g.dataset.id));
     });
-
-    const labels = {
-      water: 'Jalur Tanah & Hidrologi',
-      soil: 'Jalur Struktur & Kesuburan',
-      air: 'Jalur Udara & Iklim Mikro',
-      eco: 'Jalur Ekologi & Satwa'
-    };
+    const labels = { water:'Tanah & Hidrologi', soil:'Struktur & Kesuburan', air:'Udara & Iklim Mikro', eco:'Ekologi & Satwa' };
     document.getElementById('detailTag').textContent = 'FILTER';
     document.getElementById('detailTag').style.background = '#1B3A2D';
     document.getElementById('detailTitle').textContent = labels[pathName];
-    document.getElementById('detailDesc').textContent = 'Menampilkan komponen dan panah yang termasuk dalam jalur ini.';
+    document.getElementById('detailDesc').textContent = 'Menampilkan simpul dan panah yang termasuk dalam jalur ini.';
   }
 
   function resetSelection() {
-    document.querySelectorAll('.flow-node').forEach(g => g.classList.remove('dimmed', 'selected'));
+    document.querySelectorAll('.flow-node, .m-node').forEach(g => g.classList.remove('dimmed', 'selected'));
     document.querySelectorAll('.flow-edge').forEach(p => p.classList.remove('dimmed', 'highlighted'));
     document.querySelectorAll('.filter-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
     document.getElementById('detailTag').textContent = 'PETUNJUK';
     document.getElementById('detailTag').style.background = '#1B3A2D';
-    document.getElementById('detailTitle').textContent = 'Klik salah satu kotak (node) pada bagan alir';
-    document.getElementById('detailDesc').textContent = 'Klik node mana saja untuk menyorot seluruh rantai sebab-akibat yang terhubung (dari hulu ke hilir), atau gunakan tombol Filter Jalur di atas.';
+    document.getElementById('detailTitle').textContent = 'Ketuk / klik node untuk menelusuri rantai dampak';
+    document.getElementById('detailDesc').textContent = 'Di layar lebar, kamu juga bisa drag untuk menggeser dan gunakan tombol + / − / Fit untuk zoom.';
   }
 </script>
 </body>
