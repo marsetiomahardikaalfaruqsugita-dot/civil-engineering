@@ -448,10 +448,11 @@
       margin: 0; padding-left: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px;
       font-size: 9.8pt; line-height: 1.55; color: #1F2933; font-weight: 600;
     }
-    .print-task-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 12px; }
-    .print-task-list > li { line-height: 1.6; font-size: 10pt; page-break-inside: avoid; break-inside: avoid; }
+    .print-task-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 13px; }
+    .print-task-list > li { line-height: 1.62; font-size: 10pt; page-break-inside: avoid; break-inside: avoid; }
     .print-task-list > li strong { color: #1B3A2D; }
-    .print-sub-note { margin-top: 4px; color: #4A5568; font-size: 9.5pt; line-height: 1.58; }
+    .print-answer { margin-top: 5px; color: #1F2933; font-size: 9.7pt; line-height: 1.62; }
+    .print-bullets { margin: 5px 0 0 18px; color: #334E68; font-size: 9.5pt; line-height: 1.58; }
     .print-flow-svg-box {
       margin-top: 10px; border: 1.5px solid #C5D9CC; border-radius: 10px;
       background: #F8F9F6; padding: 10px; page-break-inside: avoid; break-inside: avoid;
@@ -462,7 +463,7 @@
     }
     .print-rec-item {
       border: 1px solid #D5DDD6; border-left: 4px solid #2E6A51; border-radius: 8px;
-      padding: 10px 12px; background: #FAFBF9; font-size: 9.2pt; line-height: 1.52;
+      padding: 10px 12px; background: #FAFBF9; font-size: 9.2pt; line-height: 1.54;
       page-break-inside: avoid; break-inside: avoid;
     }
     .print-rec-item strong { display: block; color: #1B3A2D; margin-bottom: 3px; font-size: 9.6pt; }
@@ -621,11 +622,11 @@
       <div class="bottom-chart-cta">
         <div class="bottom-chart-note">
           <strong>Sudah membaca ringkasan aktivitas di atas?</strong>
-          <span>Lanjutkan ke halaman Bagan Alir (Flowchart) atau unduh materi lengkap dalam format PDF.</span>
+          <span>Lanjutkan ke halaman Bagan Alir (Flowchart) atau unduh jawaban lengkap dalam format PDF.</span>
         </div>
         <div class="bottom-chart-actions">
           <button class="btn-bagan-bottom" onclick="showSlide(2)">📊 LIHAT BAGAN ALIR (FLOWCHART)</button>
-          <button class="btn-materi-pdf" onclick="printMateriDirect()">📄 download materi</button>
+          <button class="btn-materi-pdf" onclick="printMateriDirect()">📄 download jawaban</button>
         </div>
       </div>
     </div>
@@ -958,7 +959,7 @@
 
 </div>
 
-<!-- LEMBAR CETAK PDF -->
+<!-- LEMBAR CETAK PDF (JAWABAN TUGAS KELOMPOK 3) -->
 <div class="print-only-sheet" id="printOnlySheet"></div>
 
 <script>
@@ -1588,13 +1589,14 @@
   function renderMateriSheet() {
     document.getElementById('printOnlySheet').innerHTML = `
       <div class="print-header">
-        <div class="p-kicker">Dokumen Materi &amp; Bagan Alir · Kelompok 3</div>
+        <div class="p-kicker">Lembar Jawaban Tugas · Kelompok 3</div>
         <h2>Analisis Dampak Lingkungan Pembukaan Lahan Perkebunan</h2>
-        <p><strong>Kelompok:</strong> Kelompok 3 &nbsp;|&nbsp; <strong>Mata Kuliah:</strong> Analisis Dampak Lingkungan / Stabilitas &amp; Lahan &nbsp;|&nbsp; <strong>Topik:</strong> Identifikasi Aktivitas Utama, Rantai Dampak &amp; Pengelolaan</p>
+        <p><strong>Kelompok:</strong> Kelompok 3 &nbsp;|&nbsp; <strong>Mata Kuliah:</strong> Analisis Dampak Lingkungan / Stabilitas &amp; Lahan</p>
       </div>
 
       <div class="print-card">
-        <h3>Identitas Anggota Kelompok 3</h3>
+        <h3>Identitas Kelompok &amp; Nama Anggota</h3>
+        <p style="font-size:9.8pt;margin-bottom:8px;"><strong>Kelompok:</strong> Kelompok 3</p>
         <ol class="print-members">
           <li>Aprimada Mazaluna (30202400125)</li>
           <li>Kukuh Setya Amulang (30202400158)</li>
@@ -1606,23 +1608,39 @@
       </div>
 
       <div class="print-card">
-        <h3>Ketentuan Tugas</h3>
+        <h3>Jawaban Tugas</h3>
         <ol class="print-task-list">
           <li>
             <strong>Identifikasi aktivitas utama berupa pembukaan lahan.</strong>
-            <div class="print-sub-note">Mencakup penebangan dan pembersihan semak, pengupasan lapisan tanah atas (<em>topsoil</em>) serta perataan, pengelolaan sisa biomassa, akses alat berat dan pemadatan tanah, serta pekerjaan pelengkap lapangan (<em>stumping</em> tunggul/akar, drainase awal, dan kebisingan/getaran).</div>
+            <div class="print-answer">Aktivitas utama (A1) adalah pembukaan lahan perkebunan (<em>land clearing</em>) yang meliputi penebangan pohon dan pembersihan semak, pengupasan lapisan tanah atas (<em>topsoil</em>) serta perataan, pengelolaan sisa biomassa (penumpukan, pencacahan, atau pembakaran), serta pembuatan jalur akses alat berat. Pekerjaan pelengkap lapangan mencakup pembongkaran tunggul/akar (<em>stumping</em>), drainase awal, serta kebisingan dan getaran mobilisasi alat.</div>
           </li>
           <li>
             <strong>Gambarkan dampak primer yang ditimbulkan, seperti hilangnya vegetasi.</strong>
-            <div class="print-sub-note"><strong>P1:</strong> Hilangnya vegetasi, tajuk, akar pengikat, dan serasah; <strong>P2:</strong> Kerusakan struktur dan pemadatan tanah; <strong>P3:</strong> Debu, gas buang, bising, dan asap biomassa; <strong>P4:</strong> Fragmentasi tutupan lahan.</div>
+            <ul class="print-bullets">
+              <li><strong>P1 — Vegetasi Hilang:</strong> Berkurangnya tajuk pelindung, perakaran pengikat tanah, dan lapisan serasah secara langsung.</li>
+              <li><strong>P2 — Struktur &amp; Padat:</strong> Kerusakan agregat tanah dan pemadatan akibat lintasan alat berat.</li>
+              <li><strong>P3 — Debu, Gas &amp; Bising:</strong> Timbulnya partikulat debu, emisi gas buang, getaran, serta asap sisa biomassa.</li>
+              <li><strong>P4 — Fragmentasi:</strong> Terpecahnya tutupan lahan alami menjadi petak-petak yang terpisah.</li>
+            </ul>
           </li>
           <li>
             <strong>Identifikasi dampak sekunder yang mungkin terjadi, seperti peningkatan erosi.</strong>
-            <div class="print-sub-note"><strong>S1:</strong> Peningkatan erosi, limpasan permukaan, penurunan infiltrasi, dan ketidakstabilan lereng; <strong>S2:</strong> Penurunan kesuburan dan bahan organik; <strong>S3:</strong> Penurunan kualitas udara dan kenaikan suhu mikro; <strong>S4:</strong> Gangguan jalur jelajah dan pakan satwa.</div>
+            <ul class="print-bullets">
+              <li><strong>S1 — Erosi &amp; Limpasan:</strong> Laju aliran permukaan meningkat, infiltrasi menurun, dan lereng menjadi lebih rawan goyah.</li>
+              <li><strong>S2 — Kesuburan Turun:</strong> Ketersediaan unsur hara dan bahan organik menyusut akibat hilangnya siklus serasah.</li>
+              <li><strong>S3 — Udara &amp; Panas:</strong> Konsentrasi polutan lokal naik disertai peningkatan suhu mikro di sekitar lahan terbuka.</li>
+              <li><strong>S4 — Gangguan Satwa:</strong> Berkurangnya sumber pakan, tempat berlindung, dan jalur jelajah satwa liar.</li>
+            </ul>
           </li>
           <li>
             <strong>Identifikasi dampak lanjutan (tersier), seperti sedimentasi sungai dan hilangnya habitat satwa.</strong>
-            <div class="print-sub-note"><strong>T1:</strong> Sedimentasi dan pendangkalan sungai; <strong>T2:</strong> Kekeruhan air, banjir hilir, dan longsor lereng; <strong>T3:</strong> Degradasi lahan dan ketergantungan pupuk kimia; <strong>T4:</strong> Penyusutan habitat efektif dan konflik satwa; <strong>T5:</strong> Peningkatan risiko ISPA dan emisi gas rumah kaca (GRK).</div>
+            <ul class="print-bullets">
+              <li><strong>T1 — Sedimentasi Sungai:</strong> Pendangkalan alur dan penurunan kapasitas tampung sungai akibat akumulasi lumpur.</li>
+              <li><strong>T2 — Air Keruh &amp; Banjir:</strong> Kekeruhan air meningkat, memicu banjir hilir dan longsor lereng lokal.</li>
+              <li><strong>T3 — Degradasi Lahan:</strong> Produktivitas menurun sehingga lahan bergantung pada input pupuk kimia.</li>
+              <li><strong>T4 — Habitat &amp; Konflik:</strong> Penyusutan habitat efektif yang memicu konflik satwa liar dengan permukiman.</li>
+              <li><strong>T5 — ISPA &amp; Karbon (GRK):</strong> Risiko gangguan saluran pernapasan meningkat dan emisi gas rumah kaca bertambah.</li>
+            </ul>
           </li>
           <li>
             <strong>Gambarkan hubungan sebab-akibat tersebut dalam bentuk bagan alir yang sistematis.</strong>
@@ -1653,7 +1671,7 @@
       </div>
 
       <div class="print-footer">
-        <span>Kelompok 3 · Bagan Alir Dampak Lingkungan</span>
+        <span>Kelompok 3 · Jawaban Tugas Bagan Alir Dampak Lingkungan</span>
         <span>Format Cetak / Simpan PDF</span>
       </div>
     `;
